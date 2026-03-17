@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Background & Foreground */
+  --color-background: #F6F6F6;
+  --color-foreground: #0A0A0A;
+
+  /* Brand Palette */
+  --color-primary: #0A0A0A;
+  --color-primary-foreground: #F6F6F6;
+
+  --color-secondary: #C8B6A6;
+  --color-secondary-foreground: #0A0A0A;
+
+  --color-accent: #2E5E7E;
+  --color-accent-foreground: #F6F6F6;
+
+  /* Named Aliases */
+  --color-sand: #C8B6A6;
+  --color-deepblue: #2E5E7E;
+  --color-offwhite: #F6F6F6;
+  --color-dark: #0A0A0A;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 24px 0 rgb(0 0 0 / 0.06);
+  --shadow-card: 0 8px 40px 0 rgb(0 0 0 / 0.12);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-offwhite);
+    color: var(--color-dark);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  img, video {
+    max-width: 100%;
+    display: block;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+/* ─── Perspective helper for 3D effects ─── */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* ─── Animated entrance utility ─── */
+.smooth-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: reveal 0.8s ease-out forwards;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Scroll indicator bounce ─── */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scroll-bounce {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ─── Hide scrollbar ─── */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── Gradient text ─── */
+.text-gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-deepblue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass card ─── */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Section transitions ─── */
+section {
+  position: relative;
+}
